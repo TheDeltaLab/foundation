@@ -35,7 +35,8 @@ jobs:
         with:
           node-version: 20
           cache: pnpm
-          registry-url: 'https://registry.npmjs.org'
+          registry-url: https://nexus.evaone.com/repository/npm-hosted/
+          scope: '@delta-ai'
 
       - name: Resolve package from tag
         id: resolve
@@ -89,10 +90,9 @@ jobs:
       - name: Publish
         working-directory: ${{ steps.resolve.outputs.path }}
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NEXUS_NPM_PUBLISH_TOKEN }}
         run: |
           set -e
-          npm config set provenance true
           ARGS="--access public"
           VERSION=$(node -p "require('./package.json').version")
           if [[ $VERSION == *-* ]]; then
